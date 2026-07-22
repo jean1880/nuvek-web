@@ -58,6 +58,11 @@ impl SpaAssets {
 /// Attach SPA serving to `router`: `/assets` (static), `/vite.svg`, and an `index.html`
 /// fallback for all unmatched routes. Register app/API routes **before** calling this so
 /// they take precedence over the catch-all fallback.
+///
+/// `router` must be a `Router<()>` — i.e. any host-specific state must already be applied
+/// with `.with_state(...)` before merging your API routes in and calling this. The asset
+/// paths are injected as an [`Extension`] (rather than typed `State`) precisely so this
+/// helper stays state-agnostic and composes with any host router without a generic parameter.
 pub fn attach_spa(router: Router, assets: SpaAssets) -> Router {
     let assets_dir = assets.dist_dir.join("assets");
     router

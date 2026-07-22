@@ -6,6 +6,7 @@
 
 /// Error reading a required environment variable. Carries the key name only.
 #[derive(Debug, thiserror::Error)]
+#[non_exhaustive]
 pub enum ConfigError {
     /// A required variable was unset or not valid Unicode. Holds the KEY name, not a value.
     #[error("required environment variable `{0}` is not set")]
@@ -21,16 +22,19 @@ pub fn required_env(key: &str) -> Result<String, ConfigError> {
 }
 
 /// Read an environment variable, falling back to `default` when unset/invalid.
+#[must_use]
 pub fn env_or(key: &str, default: &str) -> String {
     std::env::var(key).unwrap_or_else(|_| default.to_string())
 }
 
 /// Read an optional environment variable (`None` when unset/invalid).
+#[must_use]
 pub fn optional_env(key: &str) -> Option<String> {
     std::env::var(key).ok()
 }
 
 /// Read a boolean-ish env var: `1`/`true`/`yes`/`on` (case-insensitive) are true.
+#[must_use]
 pub fn env_flag(key: &str, default: bool) -> bool {
     match std::env::var(key) {
         Ok(v) => matches!(

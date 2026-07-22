@@ -24,7 +24,7 @@ Trim what you don't need:
 
 ```toml
 # just env readers + tracing, no axum:
-nuvek-web = { git = "https://github.com/jean1880/nuvek-web", tag = "v0.1.0", default-features = false, features = ["config", "telemetry"] }
+nuvek-web = { git = "https://github.com/jean1880/nuvek-web", tag = "v0.1.1", default-features = false, features = ["config", "telemetry"] }
 ```
 
 ## Usage

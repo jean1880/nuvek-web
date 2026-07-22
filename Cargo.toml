@@ -1,6 +1,6 @@
 [package]
 name = "nuvek-web"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 description = "Shared backend capabilities for nuvek Rust services — SPA serving, telemetry, env config, errors, health. Secret-free by construction."
 license = "MIT"

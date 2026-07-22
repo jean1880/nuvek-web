@@ -17,6 +17,8 @@
 //! - `telemetry` — tracing subscriber init ([`telemetry::init`]).
 //! - `web` — axum SPA serving ([`serve`]), error responses ([`error`]), health ([`health`]).
 
+#![warn(missing_docs)]
+
 #[cfg(feature = "config")]
 pub mod config;
 

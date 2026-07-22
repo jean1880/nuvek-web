@@ -11,13 +11,17 @@ use serde_json::json;
 /// appropriate status code. Internal errors are logged and their detail is *not*
 /// leaked to the client.
 #[derive(Debug, thiserror::Error)]
+#[non_exhaustive]
 pub enum AppError {
+    /// The requested resource does not exist — renders `404 Not Found`.
     #[error("not found")]
     NotFound,
 
+    /// The request was malformed; the message is surfaced to the client as `400 Bad Request`.
     #[error("{0}")]
     BadRequest(String),
 
+    /// The caller is not authenticated/authorized — renders `401 Unauthorized`.
     #[error("unauthorized")]
     Unauthorized,
 
