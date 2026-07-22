@@ -1,0 +1,32 @@
+[package]
+name = "nuvek-web"
+version = "0.1.0"
+edition = "2021"
+description = "Shared backend capabilities for nuvek Rust services — SPA serving, telemetry, env config, errors, health. Secret-free by construction."
+license = "MIT"
+repository = "https://github.com/jean1880/nuvek-web"
+
+[features]
+default = ["config", "telemetry", "web"]
+# Env-var config readers (std only).
+config = []
+# tracing/tracing-subscriber init.
+telemetry = ["dep:tracing-subscriber"]
+# axum SPA-serving, error responses, health route.
+web = ["dep:axum", "dep:tower-http", "dep:tokio", "dep:serde_json"]
+
+[dependencies]
+# Base (small, broadly useful) — always present.
+thiserror = "2.0"
+anyhow = "1.0"
+tracing = "0.1"
+
+# Feature-gated.
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"], optional = true }
+axum = { version = "0.8", optional = true }
+tower-http = { version = "0.6", features = ["fs"], optional = true }
+tokio = { version = "1", features = ["fs"], optional = true }
+serde_json = { version = "1.0", optional = true }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt", "fs"] }

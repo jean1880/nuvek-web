@@ -1,0 +1,6 @@
+# nuvek-web is secret-free by construction. gitleaks runs the default ruleset with no
+# allowlisted secrets — any finding is a real regression of that invariant and must block.
+title = "nuvek-web gitleaks"
+
+[extend]
+useDefault = true
