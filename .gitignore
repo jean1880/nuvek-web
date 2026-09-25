@@ -3,6 +3,10 @@ Cargo.lock
 *.log
 .DS_Store
 
+# Local AI-assistant context. Deployment-specific notes must not be published.
+CLAUDE.md
+.claude/
+
 # Scratch diffs from refactors — never an artifact worth tracking.
 *.patch
 
