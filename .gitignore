@@ -4,6 +4,7 @@ Cargo.lock
 .DS_Store
 
 # Local AI-assistant context. Deployment-specific notes must not be published.
+AGENTS.md
 CLAUDE.md
 .claude/
 
