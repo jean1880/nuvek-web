@@ -1,5 +1,7 @@
 # nuvek-web
 
+[![CI](https://github.com/jean1880/nuvek-web/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/jean1880/nuvek-web/actions/workflows/ci.yml)
+
 Shared backend capabilities for nuvek homelab Rust services — the common scaffold behind
 `debian-maintainer`, `neo4j-graph-viz`, and future tools. The servers stay **completely
 separate binaries**; they import only the boilerplate that makes sense from here.
